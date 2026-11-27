@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e6">
+<title>Chapter 3 — Maps and Mango Shade · Shayla and the Cowden Treasure</title>
+<meta name="description" content="An old drawing, a vanished rainwater tank and a family worry give the girls a real reason to hunt: find the Cowden keeping before ten sleeps are up.">
+<style>
+@font-face{font-family:Literata;src:url(../chapter-1/fonts/Literata.ttf) format("truetype");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:Literata;src:url(../chapter-1/fonts/Literata-Italic.ttf) format("truetype");font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:Fredoka;src:url(../chapter-1/fonts/Fredoka.ttf) format("truetype");font-weight:300 700;font-display:swap}
+@font-face{font-family:Nunito;src:url(../chapter-1/fonts/Nunito.ttf) format("truetype");font-display:swap}
+:root{
+  --bg:#f7f1e6;
+  --paper:#fffaf0;
+  --ink:#2a2118;
+  --muted:#6b5b4a;
+  --rule:#d9cbb8;
+  --accent:#7a4e2d;
+  --gold:#b07d3a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:
+    radial-gradient(ellipse at top, #fffaf2, var(--bg));
+  color:var(--ink);
+  font-family:Literata, Georgia, "Times New Roman", serif;
+  line-height:1.75; font-size:clamp(18px, 2.15vw, 21px);
+  font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent)}
+.topnav{
+  position:sticky; top:0; z-index:10;
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  padding:12px 18px; background:rgba(247,241,230,.94); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule); font-family:Nunito,system-ui,sans-serif; font-size:14px;
+}
+.topnav a{text-decoration:none; color:var(--accent); font-weight:700}
+.brand{color:var(--muted); letter-spacing:.08em; text-transform:uppercase; font-size:12px}
+.wrap{max-width:40rem; margin:0 auto; padding:28px 22px 88px}
+@media (min-width:900px){.wrap{max-width:44rem; padding:42px 32px 110px}}
+header.mast{text-align:center; padding:10px 8px 30px; border-bottom:1px solid var(--rule); margin-bottom:30px}
+header.mast .series{font-family:Nunito,system-ui,sans-serif; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 12px}
+header.mast h1{font-family:Literata, Georgia, serif; font-weight:650; font-size:clamp(26px,4.8vw,36px); line-height:1.25; margin:0; color:var(--ink)}
+.orn{display:block; width:52px; height:2px; background:var(--gold); margin:18px auto 0; opacity:.75}
+article p{margin:0 0 1.1em; text-wrap:pretty}
+blockquote.clue{
+  margin:1.7em 0 1.9em; padding:1.15em 1.25em 1.2em;
+  border-left:3px solid var(--gold);
+  background:rgba(255,250,240,.78);
+  font-style:italic; color:#3a2c20;
+}
+blockquote.clue p{margin:0 0 .4em; text-indent:0}
+blockquote.clue p:last-child{margin-bottom:0}
+figure.plate{margin:2.3em 0; padding:0}
+@media (min-width:760px){figure.plate{margin:2.8em -24px}}
+.frame{
+  position:relative; border-radius:12px; overflow:hidden;
+  box-shadow:0 12px 34px rgba(60,40,20,.14), 0 0 0 1px rgba(176,125,58,.2);
+  background:#1a140e; aspect-ratio:16/9;
+}
+.frame video, .frame img.still{display:block; width:100%; height:100%; object-fit:cover}
+figcaption{font-family:Nunito,system-ui,sans-serif; font-size:13px; color:var(--muted); text-align:center; margin-top:10px; letter-spacing:.02em}
+footer.end{margin-top:52px; padding-top:24px; border-top:1px solid var(--rule); text-align:center; color:var(--muted); font-size:15px}
+footer.end .endmark{font-style:italic; margin-bottom:14px}
+@media (prefers-reduced-motion: reduce){
+  .frame video{display:none !important}
+  .frame img.still{display:block !important; position:static}
+}
+body.reduce-motion .frame video{display:none !important}
+body.reduce-motion .frame img.still{display:block !important}
+html[data-theme="dark"]{
+  --bg:#151b1c; --paper:#20282a; --ink:#ece5d9; --muted:#bcb5a8;
+  --rule:#3e4748; --accent:#e3c190; --gold:#d0ab71;
+  color-scheme:dark;
+}
+html[data-theme="dark"] body{background:radial-gradient(ellipse at top,#20282a,var(--bg))}
+html[data-theme="dark"] .topnav{background:rgba(21,27,28,.94)}
+html[data-theme="dark"] blockquote.clue{background:rgba(32,40,42,.85); color:#ece5d9}
+.theme-toggle{
+  border:1px solid var(--rule); border-radius:999px; padding:6px 10px;
+  background:var(--paper); color:var(--accent); font:700 12px Nunito,system-ui,sans-serif;
+  cursor:pointer; white-space:nowrap; line-height:1.4;
+}
+.theme-toggle:hover{border-color:var(--gold)}
+.theme-toggle:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
+.topnav .nav-right{display:flex; align-items:center; gap:12px}
+@media(max-width:480px){.topnav{padding:10px 12px; gap:8px}.topnav .brand{display:none}.theme-toggle{padding:7px 10px}}
+
+.chapternav{display:grid;gap:12px;margin-top:28px;font-family:Nunito,system-ui,sans-serif;font-size:14px}
+@media(min-width:560px){.chapternav{grid-template-columns:1fr 1fr}}
+.chapternav a,.chapternav .nav-disabled{
+  display:block;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;
+  background:var(--paper);text-decoration:none;color:var(--accent);min-height:100%;
+}
+.chapternav a:hover{border-color:var(--gold)}
+.chapternav a:focus-visible,.chapternav .nav-disabled:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.chapternav .label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:700}
+.chapternav .title{display:block;font-weight:700;color:var(--ink);line-height:1.35}
+.chapternav .nav-disabled{opacity:.72;color:var(--muted);cursor:default}
+.chapternav .nav-disabled .title{color:var(--muted);font-weight:600}
+.chapternav .full{grid-column:1/-1;text-align:center}
+html[data-theme="dark"] .chapternav a,html[data-theme="dark"] .chapternav .nav-disabled{background:var(--paper)}
+footer.end .library-link{margin-top:18px;font-size:14px;font-family:Nunito,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a href="../index.html">← Cowden Treasure</a>
+  <span class="nav-right"><span class="brand">HushScrolls</span>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">☾ Dark</button>
+  </span>
+</nav>
+<main class="wrap">
+  <header class="mast">
+    <p class="series">Shayla and the Cowden Treasure</p>
+    <h1>Chapter 3 — Maps and Mango Shade</h1>
+    <span class="orn" aria-hidden="true"></span>
+  </header>
+  <article>
+<p>By the time Shayla had finished her breakfast toast, she had looked towards the back garden eleven times.</p>
+
+<p>On the twelfth, Nana smiled.</p>
+
+<p>“The palms haven’t gone anywhere, love.”</p>
+
+<p>“They might be hiding something.”</p>
+
+<p>“They might,” Nana agreed. “But you’ll see it much better without butter on your fingers.”</p>
+
+<p>The wooden disc still lay on its folded hanky in the middle of the table. Shayla turned it over once more. The little Cowden face smiled up at her. On the other side, the palm leaned away from its roots, with three fronds on one side and two on the other.</p>
+
+<p>Someone had made those tiny lines on purpose. Poppy’s grandfather had held this very piece of wood. Now Shayla was holding it, and that made the years between them seem almost small enough to step across.</p>
+
+<p>Olivia brought her notebook. Isabella brought her hat, then went back because it was Nana’s gardening hat and came down to her nose.</p>
+
+<p>“Excellent for hiding,” Poppy said. “Not so good for seeing.”</p>
+
+<p>Soon they were out in the garden with their shoes on, their hats properly sorted and sunscreen cool on their arms. Nana carried the disc in a little clear container so it wouldn’t disappear into the grass.</p>
+
+<p>The morning smelled of damp earth and warm leaves. Beyond the mango tree, the lawn stretched towards the back fence, where the palms rustled together. Shayla hurried ahead, then stopped so suddenly that Isabella bumped gently into her.</p>
+
+<p>There were rather a lot of palms.</p>
+
+<p>Some stood straight. Some leaned. One had a shaggy brown skirt of old leaves, and another had more fronds than Shayla could count without starting again.</p>
+
+<p>“Which one?” she asked.</p>
+
+<p>Olivia studied her drawing of the disc. “Perhaps we shouldn’t decide yet.”</p>
+
+<p>“Perhaps we should ask them,” said Isabella. She faced the nearest trunk. “Excuse me. Are you keeping any treasure?”</p>
+
+<p>A breeze rattled the leaves overhead.</p>
+
+<p>“It says perhaps,” she announced.</p>
+
+<p>Shayla giggled, but after they had looked around the trunks and peered between the roots, the giggle began to wear off. There were fallen leaves, a snail shell and one very ordinary plastic peg. There was no little smiling face.</p>
+
+<p>Olivia sat on her heels and opened her notebook.</p>
+
+<p>“We keep looking in the same places. I’ve looked at that root three times.”</p>
+
+<p>“Maybe it’s got more interesting,” said Isabella hopefully.</p>
+
+<p>Olivia drew a big rectangle. Across it she made two lines, then two more the other way, until there were nine smaller boxes.</p>
+
+<p>“We can divide the garden up. Like squares on a game board. We finish one bit before we start another.”</p>
+
+<p>Shayla leaned over her shoulder. “Which square am I in?”</p>
+
+<p>“This one, near the palms.” Olivia put a dot on the paper. “The house is up here. The mango tree’s in the middle, towards this side.”</p>
+
+<p>Her pencil made a round, leafy cloud.</p>
+
+<p>Nana helped them choose where each square began and ended. Poppy, who was checking the hose near the back steps, promised to come if anything needed lifting. They were to leave sharp things, heavy things and anything with something living inside it quite alone.</p>
+
+<p>“Especially the things with legs,” said Isabella.</p>
+
+<p>“Especially those,” Nana agreed.</p>
+
+<p>They searched slowly. Olivia ticked off the first square. Isabella found a feather and laid it on the fence rail for its owner. Shayla discovered that if she crouched low enough, she could see right underneath the wooden garden bench beneath the mango tree.</p>
+
+<p>There were two empty pots, a little mound of dry leaves and a square green tin.</p>
+
+<p>“Nana! There’s something.”</p>
+
+<p>Nana knelt beside her and drew the tin out. A mango leaf came with it, caught beneath one rusty corner.</p>
+
+<figure class="plate" id="plate-01"><div class="frame"><video src="clip01.mp4" poster="p01.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Nana kneeling draws out an old green tin from under the mango-tree bench as Shayla points and Isabella and Olivia lean in"></video><img class="still" src="p01.jpg" alt="Nana kneeling draws out an old green tin from under the mango-tree bench as Shayla points and Isabella and Olivia lean in" hidden></div><figcaption>Poppy’s lost garden tin</figcaption></figure>
+
+<p>“Oh, the garden tin. Poppy was looking for this.”</p>
+
+<p>Poppy came across the lawn.</p>
+
+<p>“So that’s where I put it. Brought it out of the shed last winter, and then the bench swallowed it.”</p>
+
+<p>The lid had once shown a picture, but only a pale yellow patch remained. Poppy loosened it while the girls watched. Inside were wooden plant labels, a coil of string and several little pots tucked one inside another.</p>
+
+<p>Isabella looked disappointed. “Gardening.”</p>
+
+<p>Poppy lifted out the pots. Underneath lay a flat packet wrapped in dark, stiff cloth.</p>
+
+<p>He stopped.</p>
+
+<p>“Well, now. I didn’t know that was there.”</p>
+
+<p>The girls crowded closer.</p>
+
+<p>“Oilcloth,” he said, rubbing a corner gently between his fingers. “People used it to help keep things dry.”</p>
+
+<p>Nana spread a clean tea towel on the bench before he set the packet down. He unfolded the cloth slowly. Inside lay a folded piece of thick paper, brown along one edge.</p>
+
+<p>Shayla felt her tummy give a lovely little jump.</p>
+
+<p>This was not gardening.</p>
+
+<p>Poppy opened the paper without pressing it flat. One corner was missing, and a tear ran through the middle, leaving a narrow gap between two halves of a crooked line. There were no bright colours. No ship. No heap of gold with an arrow pointing to it.</p>
+
+<p>But there was a house.</p>
+
+<p>And a gate.</p>
+
+<p>And, near the torn edge, a little leaning palm.</p>
+
+<p>“The disc!” Shayla cried.</p>
+
+<p>Nana put its container beside the paper. The palm on the wood had three fronds on one side and two on the other. So did the palm in the drawing.</p>
+
+<figure class="plate" id="plate-02"><div class="frame"><video src="clip02.mp4" poster="p02.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Everyone leans over Thomas Cowden’s torn drawing on the bench, beside the palm-tree disc"></video><img class="still" src="p02.jpg" alt="Everyone leans over Thomas Cowden’s torn drawing on the bench, beside the palm-tree disc" hidden></div><figcaption>Thomas’s old drawing</figcaption></figure>
+
+<p>For a moment the only sound was a bird scratching in the leaves beyond the fence.</p>
+
+<p>“It’s the same,” Olivia said softly.</p>
+
+<p>Poppy bent closer. “That looks like my grandfather’s drawing. He was forever making little plans on scraps. A shelf, a gate, where a pipe ought to go.”</p>
+
+<p>“Is it a treasure map?” Isabella asked.</p>
+
+<p>“I don’t know,” he said. “It’s certainly a drawing of this place. Or some of it.”</p>
+
+<p>He said it lightly. But Shayla saw him keep looking at the paper, the way he had looked at the face in the verandah boards, as if it had told him something only he could hear.</p>
+
+<p>Shayla traced the air above the paper, careful not to touch. The house was only a long shape with a smaller shape joined to it. The gate was two quick strokes. A dotted line wandered across part of the garden and disappeared where the corner had torn away.</p>
+
+<p>Near the house was a circle. Inside the circle sat a little cross.</p>
+
+<p>“There,” she whispered.</p>
+
+<p>Everyone looked.</p>
+
+<p>“A kiss?” said Isabella.</p>
+
+<p>“An X,” Olivia said.</p>
+
+<p>“An X can be a kiss.”</p>
+
+<p>“It can,” Nana agreed. “Or a mark to show a place.”</p>
+
+<p>Olivia turned her notebook until the house she had drawn lay the same way as the old one. Then she pointed to the gate in each picture.</p>
+
+<p>“If that’s the front, the cross is round the side.”</p>
+
+<p>Olivia marked the circle on her own plan. The pencil hovered, then made a small cross near the side of the house, beyond the back steps.</p>
+
+<p>“But there’s nothing there,” said Shayla.</p>
+
+<p>They all looked across the lawn. There was grass, a low patch of weeds and a hose making a lazy green loop.</p>
+
+<p>Isabella did not look at the cross again. She was studying the circle round it.</p>
+
+<p>“Why did he draw the round bit?”</p>
+
+<p>“To show us which cross?” Shayla suggested.</p>
+
+<p>“There’s only one.”</p>
+
+<p>Isabella walked out of the shade. Her light blonde hair was drawn back low beneath her hat, and she tipped her head as she looked towards the house. Then she crouched beside the weeds.</p>
+
+<p>“There’s a bit of a circle here too.”</p>
+
+<p>Shayla ran over. At first she saw nothing. Isabella pointed to a brick showing through the grass. Another lay a little further along, turned at a slight angle. Beside it was a third.</p>
+
+<p>Not a whole circle. Just a little curved edge, almost hidden.</p>
+
+<figure class="plate" id="plate-03"><div class="frame"><video src="clip03.mp4" poster="p03.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Isabella points at a curve of old bricks in the grass while Poppy points to where the tank was moved"></video><img class="still" src="p03.jpg" alt="Isabella points at a curve of old bricks in the grass while Poppy points to where the tank was moved" hidden></div><figcaption>The curve in the grass</figcaption></figure>
+
+<p>Poppy came to stand behind them.</p>
+
+<p>“The old tank pad,” he said.</p>
+
+<p>Shayla looked up. “What tank?”</p>
+
+<p>“The rainwater tank. Used to stand right here, on a brick base.” He pointed towards the side fence. “We moved it over there years ago, when we changed the guttering. Took most of the base away.”</p>
+
+<p>“The round bit was the tank,” Isabella said. “He wasn’t drawing a ring round the X. He was drawing something that was here.”</p>
+
+<p>Poppy nodded slowly.</p>
+
+<p>“I reckon you’ve got it.”</p>
+
+<p>Shayla could almost see it now: a great round tank standing where there was only grass, collecting rain from the roof. She looked at the curved bricks, then at Olivia’s little pencil cross.</p>
+
+<p>“So we were looking for something that isn’t here any more.”</p>
+
+<p>“The garden’s changed,” Olivia said.</p>
+
+<p>“But the paper hasn’t,” said Nana.</p>
+
+<p>Shayla crouched beside the bricks again. She wanted to pull every weed away at once. She wanted to see what lay under every blade of grass.</p>
+
+<p>Poppy put a gentle hand on her shoulder.</p>
+
+<p>“We’ll get the little tools first, love. And I’ll check the ground. There may be old bits of pipe.”</p>
+
+<p>“And a drink in the shade,” Nana added. “Treasure hunters go pink in the sun just like everybody else.”</p>
+
+<p>For once, waiting did not feel quite so dreadful. Olivia had the place marked. Isabella had found the curve. And Shayla knew exactly where she wanted to begin.</p>
+
+<p>Just then a hat came bobbing along the top of the side fence, with a tidy grey moustache and a smile underneath it.</p>
+
+<p>“Morning, Brad! Morning, Lisa!”</p>
+
+<p>“Morning, Mr Kerr,” said Nana. She slid the old drawing into its oilcloth and laid the tea towel over it, as if it were nothing at all.</p>
+
+<p>Mr Kerr lived next door and had a shop in town full of old clocks and teapots. He leaned on the fence and looked at the girls, the bench and the bricks in the grass.</p>
+
+<p>“Busy little crew you’ve got. Lost something?”</p>
+
+<p>“Just looking,” said Poppy.</p>
+
+<p>“Good, good.” Mr Kerr patted the fence post. “Lovely old place, this. My offer’s still there, you know. I’ll take it just as it is, roof and all. End of the holidays, you said?”</p>
+
+<p>“End of the holidays,” said Poppy.</p>
+
+<p>Mr Kerr tipped his hat and went off whistling.</p>
+
+<p>Under the mango tree, with cold cordial in their cups, Shayla asked the question that had been sitting in her tummy.</p>
+
+<p>“Poppy, what did Mr Kerr mean? Take what?”</p>
+
+<p>Nana and Poppy looked at each other, the way grown-ups do when they are deciding how much to say. Then Poppy sat on the bench, knees creaking, and patted the seat beside him.</p>
+
+<p>“He means the house, love.”</p>
+
+<p>Shayla’s tummy, which had been jumping all morning, went very still.</p>
+
+<p>“This old girl needs a lot of looking after,” Poppy said gently. “The roof leaks when it really rains. The stumps underneath are tired. Fixing all of it would cost more than Nana and I have got. So we’ve been talking about selling. Just talking. Mr Kerr has offered to buy it as it is.”</p>
+
+<p>“But it’s the Cowden house,” said Isabella.</p>
+
+<p>“It is,” said Nana, and she put her arm round Shayla. “And nothing’s decided. We told Mr Kerr we’d give him our answer on the last day of your holidays. Whatever happens, we’ll still be us, and you’ll still be our girls.”</p>
+
+<p>Olivia was counting on her fingers. “That’s ten sleeps.”</p>
+
+<p>“Ten sleeps,” said Poppy.</p>
+
+<p>Shayla looked at the oilcloth packet under the tea towel.</p>
+
+<p>“Poppy, when you saw the drawing, you looked like you’d remembered something.”</p>
+
+<p>Poppy gave a soft laugh. “You don’t miss much. When I was a boy, my grandfather told me he’d put by a keeping for this house. Something tucked away safe, so that if hard times ever came, the Cowdens wouldn’t have to sell. The Cowden keeping, he called it.”</p>
+
+<p>“Treasure,” breathed Isabella.</p>
+
+<p>“Nobody ever found it. My dad looked, in the lean years. I looked too, when I was about your size. In the end I decided it was just one of Grandad’s stories, like the mosquito that ran off with his boot.”</p>
+
+<p>“But now there’s a disc,” said Olivia slowly.</p>
+
+<p>“And a drawing,” said Shayla.</p>
+
+<p>“And a cross,” said Isabella, “inside a tank that isn’t there.”</p>
+
+<p>Poppy looked across the lawn at the curved bricks for a long time.</p>
+
+<p>“So there is,” he said quietly. “So there is.”</p>
+
+<p>“You three aren’t to worry about grown-up things,” Nana said.</p>
+
+<p>Shayla thought about the verandah that went round like a hug, and the little face in the floorboards, and the creak in the hallway that had sounded so much like yes.</p>
+
+<p>“It’s not a worry, Nana,” she said. “It’s a hunt.”</p>
+
+<p>Olivia opened her notebook to a clean page. At the top, in her best printing, she wrote: FIND THE COWDEN KEEPING. Underneath she drew ten small boxes in a row, one for every sleep.</p>
+
+<p>Isabella held out her hand, palm down. Olivia put hers on top. Shayla put hers on top of both.</p>
+
+<p>“Treasure hunting is a team sport,” said Shayla.</p>
+
+<p>Nana had to look very hard at the mango tree for a moment. Poppy cleared his throat and said something about fetching the trowels.</p>
+
+<figure class="plate" id="plate-04"><div class="frame"><video src="clip04.mp4" poster="p04.jpg" muted loop playsinline autoplay preload="metadata" aria-label="The three girls stack their hands under the mango tree while Nana and Poppy watch from the bench"></video><img class="still" src="p04.jpg" alt="The three girls stack their hands under the mango tree while Nana and Poppy watch from the bench" hidden></div><figcaption>A team sport</figcaption></figure>
+
+<p>On the bench, the little wooden face lay beside the oilcloth packet, still smiling its small, patient smile.</p>
+
+<p>But Shayla was looking at the empty patch of garden.</p>
+
+<p>Thomas Cowden had put a cross inside that circle. He had put by a keeping for hard times.</p>
+
+<p>And Shayla wondered what the tank had been standing on all those years.</p>
+  </article>
+  <footer class="end">
+    <p class="endmark">Ten sleeps to find the Cowden keeping. And something was waiting under the tank.</p>
+    <p style="margin-bottom:8px">End of Chapter 3</p>
+    <nav class="chapternav" aria-label="Chapter navigation">
+      <a href="../chapter-2/"><span class="label">Previous</span><span class="title">Chapter 2 — The Quiet Mark</span></a>
+      <a href="../chapter-4/"><span class="label">Next</span><span class="title">Chapter 4 — The Moved Tank</span></a>
+      <a class="full" href="../index.html">← Book contents</a>
+    </nav>
+  </footer>
+</main>
+<script>
+(function(){
+  const root=document.documentElement;
+  const button=document.querySelector('.theme-toggle');
+  const themeColor=document.querySelector('meta[name="theme-color"]');
+  const system=window.matchMedia('(prefers-color-scheme: dark)');
+  function applyTheme(theme){
+    root.dataset.theme=theme;
+    const dark=theme==='dark';
+    button.textContent=dark?'☀ Light':'☾ Dark';
+    button.setAttribute('aria-label',`Switch to ${dark?'light':'dark'} mode`);
+    button.setAttribute('aria-pressed',String(dark));
+    themeColor.content=dark?'#151b1c':'#f7f1e6';
+  }
+  let saved=null;
+  try{saved=localStorage.getItem('cowden-theme')}catch(e){}
+  applyTheme(saved==='light'||saved==='dark'?saved:(system.matches?'dark':'light'));
+  button.addEventListener('click',()=>{
+    const next=root.dataset.theme==='dark'?'light':'dark';
+    applyTheme(next);
+    try{localStorage.setItem('cowden-theme',next)}catch(e){}
+  });
+  system.addEventListener('change',event=>{
+    let choice=null;
+    try{choice=localStorage.getItem('cowden-theme')}catch(e){}
+    if(!choice) applyTheme(event.matches?'dark':'light');
+  });
+  const vids=[...document.querySelectorAll('figure.plate video')];
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) document.body.classList.add('reduce-motion');
+  function playVisible(){
+    if(document.body.classList.contains('reduce-motion')) return;
+    const vh=window.innerHeight||1;
+    vids.forEach(v=>{
+      const r=v.getBoundingClientRect();
+      const visible=r.bottom>50 && r.top<vh-50;
+      if(visible){ if(v.paused) v.play().catch(()=>{}); }
+      else if(!v.paused) v.pause();
+    });
+  }
+  vids.forEach(v=>{
+    v.addEventListener('click',()=>{
+      if(document.body.classList.contains('reduce-motion')) return;
+      if(v.paused) v.play().catch(()=>{}); else v.pause();
+    });
+  });
+  addEventListener('scroll', playVisible, {passive:true});
+  addEventListener('resize', playVisible);
+  vids.forEach(v=>v.play().catch(()=>{}));
+  playVisible();
+})();
+</script>
+</body>
+</html>
